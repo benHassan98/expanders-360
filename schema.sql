@@ -1,51 +1,38 @@
 BEGIN;
 CREATE DATABASE expanders;
 
+USE expanders;
+
 CREATE TABLE IF NOT EXISTS clients (
-  id GENERATED ALWAYS AS IDENTITY primary key,
+  id int auto_increment primary key,
   company_name varchar(20),
   contact_email varchar(40)
 );
 
 CREATE TABLE IF NOT EXISTS projects (
-  id GENERATED ALWAYS AS IDENTITY primary key,
-  client_id integer,
+  id int auto_increment primary key,
+  client_id int,
   country varchar(20),
-  budget integer,
+  budget int,
   status varchar(20),
+  services_needed json,
   foreign key(client_id) references clients(id)
 );
 
-CREATE TABLE IF NOT EXISTS projects_services_needed (
-  project_id integer,
-  service varchar(20),
-  foreign key(project_id) references projects(id)
-);
-
 CREATE TABLE IF NOT EXISTS vendors (
-  id GENERATED ALWAYS AS IDENTITY primary key, 
+  id int auto_increment primary key, 
   name varchar(20),
-  rating integer,
-  response_sla_hours integer
-);
-
-CREATE TABLE IF NOT EXISTS vendors_coutries_supported (
-  vendor_id integer,
-  country varchar(20),
-  foreign key(vendor_id) references vendors(id)
-);
-
-CREATE TABLE IF NOT EXISTS vendors_services_offered (
-  vendor_id integer,
-  service varchar(20),
-  foreign key(vendor_id) references vendors(id)
+  rating int,
+  response_sla_hours int,
+  coutries_supported json,
+  services_offered json
 );
 
 CREATE TABLE IF NOT EXISTS matches (
-  id GENERATED ALWAYS AS IDENTITY primary key, 
-  project_id integer,
-  vendor_id integer,
-  score integer,
+  id int auto_increment primary key, 
+  project_id int,
+  vendor_id int,
+  score int,
   created_at timestamp,
   foreign key(project_id) references projects(id),
   foreign key(vendor_id) references vendors(id)
