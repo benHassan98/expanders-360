@@ -19,6 +19,5 @@ export class Project {
   @Column({ name: "status" })
   status: string;
 
-  @Column({ name: "services_needed", type: "json" })
-  servicesNeeded: { name: string }[];
+  servicesNeeded: string[];
 };

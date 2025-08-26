@@ -15,18 +15,34 @@ CREATE TABLE IF NOT EXISTS projects (
   country varchar(20),
   budget int,
   status varchar(20),
-  services_needed json,
   foreign key(client_id) references clients(id)
+);
+
+CREATE TABLE IF NOT EXISTS projects_services_needed (
+  project_id int,
+  service varchar(30),
+  foreign key(project_id) references projects(id)
 );
 
 CREATE TABLE IF NOT EXISTS vendors (
   id int auto_increment primary key, 
   name varchar(20),
   rating int,
-  response_sla_hours int,
-  coutries_supported json,
-  services_offered json
+  response_sla_hours int
 );
+
+CREATE TABLE IF NOT EXISTS vendors_countries_supported (
+  vendor_id int,
+  country varchar(20),
+  foreign key(vendor_id) references vendors(id)
+);
+
+CREATE TABLE IF NOT EXISTS vendors_services_offered (
+  vendor_id int,
+  service varchar(20),
+  foreign key(vendor_id) references vendors(id)
+);
+
 
 CREATE TABLE IF NOT EXISTS matches (
   id int auto_increment primary key, 
@@ -34,6 +50,7 @@ CREATE TABLE IF NOT EXISTS matches (
   vendor_id int,
   score int,
   created_at timestamp,
+  UNIQUE (project_id, vendor_id),
   foreign key(project_id) references projects(id),
   foreign key(vendor_id) references vendors(id)
 );
