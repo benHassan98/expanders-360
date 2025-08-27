@@ -11,9 +11,16 @@ import { Match } from './entities/match.entity';
 import { ResearchController } from './controllers/research.controller';
 import { ResearchService } from './services/research.service';
 import { Research, ResearchSchema } from './documents/research.document';
+import { ProjectController } from './controllers/project.controller';
+import { AnalyticsController } from './controllers/analytics.controller';
+import { AnalyticsService } from './services/analytics.service';
+import { MockSMTPService } from './services/mockSMTP.service';
+import { ScheduleModule } from '@nestjs/schedule';
+import { ScheduleService } from './services/schedule.service';
 
 @Module({
   imports: [
+    ScheduleModule.forRoot(),
     ConfigModule.forRoot(),
     TypeOrmModule.forRoot({
       type: "mysql",
@@ -28,7 +35,7 @@ import { Research, ResearchSchema } from './documents/research.document';
     MongooseModule.forRoot(`mongodb://${process.env.MONGO_HOST}/${process.env.MONGO_DB}`),
     MongooseModule.forFeature([{ name: Research.name, schema: ResearchSchema }])
   ],
-  controllers: [AppController, ResearchController],
-  providers: [AppService, ResearchService],
+  controllers: [AppController, ResearchController, ProjectController, AnalyticsController],
+  providers: [AppService, ResearchService, AnalyticsService, MockSMTPService, ScheduleService],
 })
 export class AppModule { }

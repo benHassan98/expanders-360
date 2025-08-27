@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS projects (
   client_id int,
   country varchar(20),
   budget int,
-  status varchar(20),
+  status ENUM('ACTIVE', 'IN_ACTIVE'),
   foreign key(client_id) references clients(id)
 );
 
@@ -28,7 +28,8 @@ CREATE TABLE IF NOT EXISTS vendors (
   id int auto_increment primary key, 
   name varchar(20),
   rating int,
-  response_sla_hours int
+  response_sla_hours int,
+  sla_expired boolean
 );
 
 CREATE TABLE IF NOT EXISTS vendors_countries_supported (
