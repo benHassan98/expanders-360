@@ -6,7 +6,9 @@ USE expanders;
 CREATE TABLE IF NOT EXISTS clients (
   id int auto_increment primary key,
   company_name varchar(20),
-  contact_email varchar(40)
+  contact_email varchar(40) UNIQUE NON NULL,
+  password varchar(100),
+  role varchar(30)
 );
 
 CREATE TABLE IF NOT EXISTS projects (

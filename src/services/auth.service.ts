@@ -1,23 +1,28 @@
-import { Injectable } from "@nestjs/common";
-import { hashSync } from "bcrypt";
+import { Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
+import { compareSync } from "bcrypt";
+import { ClientService } from "./client.service";
+import { JwtService } from "@nestjs/jwt";
 
 
 
 @Injectable()
 export class AuthService {
-  private readonly users = [
-    {
-      email: "client@gmail.com",
-      password: hashSync("password", 10),
-      role: "ROLE_CLIENT"
-    },
-    {
-      email: "admin@gmail.com",
-      password: hashSync("password", 10),
-      role: "ROLE_ADMIN"
+  constructor(private clientService: ClientService, private jwtService: JwtService) { }
+  async signin(email: string, plainPassword: string) {
+    const client = await this.clientService.findByEmail(email);
+    console.log(client);
+    if (!client) {
+      throw new NotFoundException();
     }
-  ];
-  findUserByEmail(email: string) {
-    return this.users.find(user => user.email === email);
+    if (!compareSync(plainPassword, client["password"])) {
+      throw new UnauthorizedException();
+    }
+
+    return this.jwtService.sign({
+      id: client["id"],
+      email: client["contact_email"],
+      role: client["role"]
+    });
+
   }
 };
