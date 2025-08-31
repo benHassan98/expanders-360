@@ -17,9 +17,18 @@ import { AnalyticsService } from './services/analytics.service';
 import { MockSMTPService } from './services/mockSMTP.service';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ScheduleService } from './services/schedule.service';
+import { AuthService } from './services/auth.service';
+import { AuthController } from './controllers/auth.controller';
+import { JwtModule } from '@nestjs/jwt';
+import { ClientService } from './services/client.service';
 
 @Module({
   imports: [
+    JwtModule.register({
+      global: true,
+      secret: process.env.JWT_SECRET,
+      signOptions: { expiresIn: "2d" }
+    }),
     ScheduleModule.forRoot(),
     ConfigModule.forRoot(),
     TypeOrmModule.forRoot({
@@ -35,7 +44,7 @@ import { ScheduleService } from './services/schedule.service';
     MongooseModule.forRoot(`mongodb://${process.env.MONGO_HOST}/${process.env.MONGO_DB}`),
     MongooseModule.forFeature([{ name: Research.name, schema: ResearchSchema }])
   ],
-  controllers: [AppController, ResearchController, ProjectController, AnalyticsController],
-  providers: [AppService, ResearchService, AnalyticsService, MockSMTPService, ScheduleService],
+  controllers: [AppController, ResearchController, ProjectController, AnalyticsController, AuthController],
+  providers: [AppService, ResearchService, AnalyticsService, MockSMTPService, ScheduleService, ClientService, AuthService],
 })
 export class AppModule { }

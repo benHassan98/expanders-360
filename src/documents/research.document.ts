@@ -3,7 +3,7 @@ import { HydratedDocument } from "mongoose";
 
 export type ResearchDocument = HydratedDocument<Research>;
 
-@Schema()
+@Schema({ collection: process.env.MONGO_COLLECTION })
 export class Research {
   @Prop()
   projectId: number;

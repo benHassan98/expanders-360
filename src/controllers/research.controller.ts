@@ -1,4 +1,4 @@
-import { Body, Controller, DefaultValuePipe, Get, ParseIntPipe, Post, Query } from '@nestjs/common';
+import { Body, Controller, DefaultValuePipe, Get, ParseIntPipe, Post, Query, ValidationPipe } from '@nestjs/common';
 import { ResearchDto } from 'src/dtos/research.dto';
 import { ResearchService } from 'src/services/research.service';
 
@@ -8,7 +8,7 @@ export class ResearchController {
   constructor(private researchService: ResearchService) { }
 
   @Post()
-  async upload(@Body() researchDto: ResearchDto) {
+  async upload(@Body(ValidationPipe) researchDto: ResearchDto) {
     return await this.researchService.create(researchDto);
   }
 
@@ -19,11 +19,11 @@ export class ResearchController {
     @Query("text") text: string
   ) {
 
-    const projectIdList = await this.researchService.findByProjectId(projectId);
-    const tagList = await this.researchService.findByTag(tag);
-    const textList = await this.researchService.findByText(text);
-
-    return [...projectIdList, ...tagList, ...textList];
+    return await this.researchService.find({
+      projectId,
+      tag: tag,
+      text: text
+    });
 
   }
 }
