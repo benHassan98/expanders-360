@@ -6,7 +6,7 @@ export class AnalyticsController {
 
   constructor(private analyticsService: AnalyticsService) { }
 
-  @Get("/analytics/top-vendors")
+  @Get("analytics/top-vendors")
   async getTopVendors() {
     return await this.analyticsService.getTopVendors();
   }
