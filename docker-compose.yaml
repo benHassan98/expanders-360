@@ -2,15 +2,31 @@ services:
   mysql:
     image: mysql
     container_name: mysql
-    ports:
-      - 3306:3306
+    expose:
+      - 3306
     volumes:
       - ~/projects/expanders/schema.sql:/docker-entrypoint-initdb.d/schema.sql
     environment:
       - MYSQL_ROOT_PASSWORD=root
+    healthcheck:
+      test: mysqladmin ping -h 127.0.0.1 --password=$$MYSQL_PASSWORD
+      start_period: 5s
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   mongo:
     image: mongo
     container_name: mongo
+    expose:
+      - 27017
+
+  server:
+    image: benhassan98/expanders:1.0
+    depends_on:
+      mongo:
+        condition: service_started
+      mysql:
+        condition: service_healthy
     ports:
-      - 27017:27017
+      - 3000:3000

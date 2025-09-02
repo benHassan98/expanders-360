@@ -25,7 +25,10 @@ import { ProjectService } from './services/project.service';
     }),
     ScheduleModule.forRoot(),
     ConfigModule.forRoot({
-      envFilePath: [".env", ".env.example"]
+      envFilePath: [
+        ".env",
+        ".env.example"
+      ]
     }),
     TypeOrmModule.forRoot({
       type: "mysql",
@@ -36,7 +39,9 @@ import { ProjectService } from './services/project.service';
       database: process.env.MYSQL_DB,
       synchronize: false
     }),
-    MongooseModule.forRoot(`mongodb://${process.env.MONGO_HOST}/${process.env.MONGO_DB}`),
+    MongooseModule.forRoot(process.env.MONGO_URL as string, {
+      dbName: process.env.MONGO_DB
+    }),
     MongooseModule.forFeature([{ name: Research.name, schema: ResearchSchema }])
   ],
   controllers: [ResearchController, ProjectController, AnalyticsController, AuthController],
