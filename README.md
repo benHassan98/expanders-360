@@ -28,6 +28,5 @@ curl 'http://localhost:3000/health'  # should return {status: "UP"}
 
 ## Schema Diagram
 ![diagram](https://github.com/benHassan98/expanders-360/blob/main/schema-diagram.png)
-## Deployment Link
 
 
