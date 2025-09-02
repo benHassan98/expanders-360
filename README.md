@@ -27,7 +27,7 @@ curl 'http://localhost:3000/health'  # should return {status: "UP"}
 * GET /projects/:id/matches/rebuild: inserts into matches table the vendors who satisfy the conditions
 
 ## Schema Diagram
-![diagram]([http://url/to/img.png](https://github.com/benHassan98/expanders-360/blob/main/schema-diagram.png))
+![diagram](https://github.com/benHassan98/expanders-360/blob/main/schema-diagram.png)
 ## Deployment Link
 
 
