@@ -14,13 +14,13 @@ export class ProjectController {
     await this.projectService.generateMatches(id);
   }
 
-  // @Get("projects/matches")
-  // async getAllProjectsWithMatches() {
-  //   return await this.projectService.getAllProjectsWithMatches();
-  // }
-  //
-  // @Get("projects/matches/fill")
-  // async fillAllMatches() {
-  //   await this.projectService.fillAllMatches();
-  // }
+  @Get("projects/matches")
+  async getAllProjectsWithMatches() {
+    return await this.projectService.getAllProjectsWithMatches();
+  }
+
+  @Get("projects/matches/fill")
+  async fillAllMatches() {
+    await this.projectService.fillAllMatches();
+  }
 };

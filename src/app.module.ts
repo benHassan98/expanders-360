@@ -17,6 +17,7 @@ import { AuthController } from './controllers/auth.controller';
 import { JwtModule } from '@nestjs/jwt';
 import { ClientService } from './services/client.service';
 import { ProjectService } from './services/project.service';
+import { AppController } from './app.controller';
 
 @Module({
   imports: [
@@ -44,7 +45,7 @@ import { ProjectService } from './services/project.service';
     }),
     MongooseModule.forFeature([{ name: Research.name, schema: ResearchSchema }])
   ],
-  controllers: [ResearchController, ProjectController, AnalyticsController, AuthController],
+  controllers: [AppController, ResearchController, ProjectController, AnalyticsController, AuthController],
   providers: [AppService, ResearchService, ProjectService, AnalyticsService, MockSMTPService, ScheduleService, ClientService, AuthService],
 })
 export class AppModule { }
