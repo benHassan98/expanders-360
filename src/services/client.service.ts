@@ -7,7 +7,7 @@ export class ClientService {
 
   async findByEmail(email: string) {
     const result = await this.dataSource.manager.query(`
-    SELECT id, contact_email, company_name, password FROM clients WHERE contact_email = ? `, [email]);
+    SELECT id, contact_email, password, role FROM clients WHERE contact_email = ? `, [email]);
     if (!result.length) {
       return null;
     }

@@ -1,7 +1,9 @@
-import { Body, Controller, DefaultValuePipe, Get, ParseIntPipe, Post, Query, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, DefaultValuePipe, Get, ParseIntPipe, Post, Query, UseGuards, ValidationPipe } from '@nestjs/common';
 import { ResearchDto } from 'src/dtos/research.dto';
+import { AdminGuard } from 'src/guards/admin.guard';
 import { ResearchService } from 'src/services/research.service';
 
+@UseGuards(AdminGuard)
 @Controller("research")
 export class ResearchController {
 

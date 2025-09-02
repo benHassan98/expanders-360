@@ -10,7 +10,6 @@ export class AuthService {
   constructor(private clientService: ClientService, private jwtService: JwtService) { }
   async signin(email: string, plainPassword: string) {
     const client = await this.clientService.findByEmail(email);
-    console.log(client);
     if (!client) {
       throw new NotFoundException();
     }
@@ -18,11 +17,16 @@ export class AuthService {
       throw new UnauthorizedException();
     }
 
-    return this.jwtService.sign({
-      id: client["id"],
-      email: client["contact_email"],
-      role: client["role"]
-    });
+    return {
+      accessToken: this.jwtService.sign({
+        id: client["id"],
+        email: client["contact_email"],
+        role: client["role"]
+      }, {
+        secret: process.env.JWT_SECRET,
+        expiresIn: "2d"
+      })
+    };
 
   }
 };

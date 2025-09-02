@@ -19,12 +19,12 @@ export class ScheduleService {
 
   @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
   async flagVendors() {
-    console.log("flagVendors Started");
+    console.log("FlagVendors Started");
 
     const result = await this.dataSource.manager.query(`
-     UPDATE vendors SET sla_expired = true WHERE response_sla_hours > 10`);
+     UPDATE vendors SET sla_expired = true WHERE response_sla_hours < 10`);
     console.log(result);
 
-    console.log("flagVendors Ended");
+    console.log("FlagVendors Ended");
   }
 };

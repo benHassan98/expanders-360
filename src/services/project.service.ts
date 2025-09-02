@@ -17,13 +17,11 @@ export class ProjectService {
           ON (vso.service = psn.service) 
           GROUP BY vso.vendor_id HAVING overlap > 0) AS B ON A.vendor_id = B.vendor_id ) AS C 
           INNER JOIN vendors ON vendors.id = C.vendor_id `, [id, id]);
-    console.log("matches: ", result);
     if (result["affectedRows"] > 0) {
       const clientEmailResult = await this.dataSource.manager.query(`
          SELECT contact_email FROM ( (SELECT client_id FROM projects WHERE id = ?) AS A
           INNER JOIN clients ON A.client_id = clients.id) 
       `, [id]);
-      console.log("client: ", clientEmailResult);
       await this.mockSMTPService.sendTo(clientEmailResult[0]["contact_email"]);
     }
 

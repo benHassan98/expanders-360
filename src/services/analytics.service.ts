@@ -23,9 +23,8 @@ export class AnalyticsService {
           WHERE row_num <= 3) AS E INNER JOIN 
           (SELECT vendor_id, project_id FROM matches WHERE created_at >= NOW() - INTERVAL 30 DAY) AS new_matches
           ON new_matches.vendor_id = E.vendor_id) AS F
-          INNER JOIN projects ON projects.id = F.project_id
+          INNER JOIN projects ON projects.id = F.project_id AND projects.country = F.country
       `);
-    console.log(topVendorsPerCountry);
 
     for (const row of topVendorsPerCountry) {
       const projectCnt = await this.researchModel.countDocuments({ projectId: row["project_id"] });

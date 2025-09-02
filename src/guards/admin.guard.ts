@@ -7,13 +7,11 @@ export class AdminGuard implements CanActivate {
   constructor(private jwtService: JwtService) { }
   canActivate(context: ExecutionContext): boolean | Promise<boolean> | Observable<boolean> {
     const req = context.switchToHttp().getRequest();
-    const authHeader = req.headers["Authorization"];
-    console.log(authHeader);
+    const authHeader = req.headers["authorization"];
     const token = authHeader.split(" ")[1];
     if (!token) {
       throw new UnauthorizedException();
     }
-    console.log(token);
     try {
       const payload = this.jwtService.verify(token, {
         secret: process.env.JWT_SECRET

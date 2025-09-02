@@ -38,12 +38,17 @@ export async function seedMysql(dataSource: DataSource, nums?: {
     });
   }
 
+  await dataSource.manager.query("INSERT INTO clients(company_name, contact_email, password, role) VALUES(?, ?, ?, ?)",
+    ["admin", "admin@gmail.com", hashSync("password", 10), "ROLE_ADMIN"]);
+  await dataSource.manager.query("INSERT INTO clients(company_name, contact_email, password, role) VALUES(?, ?, ?, ?)",
+    ["example", "example@gmail.com", hashSync("password", 10), "ROLE_CLIENT"]);
+
   for (let i = 0; i < client_num; i++) {
     for (let j = 0; j < project_per_client_num; j++) {
       const clientId = clientArr[i].id;
       const country = faker.location.country();
       const budget = faker.number.int({ max: 1000000 });
-      const status = "ACTIVE";
+      const status = faker.number.int({ max: 1 }) ? "ACTIVE" : "IN_ACTIVE";
       const servicesNeeded = [];
       for (let k = 0; k < faker.number.int({ min: 0, max: 5 }); k++) {
         servicesNeeded.push(faker.commerce.product());
